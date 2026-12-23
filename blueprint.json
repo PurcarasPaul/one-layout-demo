@@ -1,0 +1,11 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": { "title": "One layout for every page", "author": "PurcarasPaul", "description": "One header, footer and quote form for a small trade business site. Invented company." },
+	"landingPage": "/",
+	"preferredVersions": { "php": "8.3", "wp": "latest" },
+	"steps": [
+		{ "step": "installTheme", "themeData": { "resource": "git:directory", "url": "https://github.com/PurcarasPaul/one-layout-demo", "ref": "main", "refType": "branch", "path": "theme" }, "options": { "activate": true, "targetFolderName": "one-layout" } },
+		{ "step": "installPlugin", "pluginData": { "resource": "git:directory", "url": "https://github.com/PurcarasPaul/one-layout-demo", "ref": "main", "refType": "branch", "path": "demo-content" }, "options": { "activate": true, "targetFolderName": "one-layout-demo" } },
+		{ "step": "runPHP", "code": "<?php require '/wordpress/wp-load.php'; echo get_option( 'ol_demo_ready' );" }
+	]
+}
